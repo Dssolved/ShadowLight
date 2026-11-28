@@ -28,6 +28,8 @@ public class HeroDeathFade : MonoBehaviour
 
     void OnDied()
     {
+        if (JuiceSwitch.On) return;
+
         SetState(FadeState.FadeOut);
     }
 
