@@ -2,9 +2,11 @@ using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(LightSensor), typeof(SpriteRenderer), typeof(LineRenderer))]
-public class Shooter : MonoBehaviour
+public class Shooter : MonoBehaviour, ILightReactionSource
 {
     enum ShooterState { Idle, Aim, Cooldown, Blinded }
+
+    public event System.Action StoppedByLight;
 
     [SerializeField] ShooterStats stats;
     [SerializeField] Hero hero;
@@ -84,6 +86,7 @@ public class Shooter : MonoBehaviour
         spriteRenderer.color = next == ShooterState.Blinded ? blindedColor : normalColor;
         spriteAnimator.Play((int)next);
         if (next == ShooterState.Aim) SfxPlayer.Instance.Play(SfxPlayer.Instance.Bank.shooterAim);
+        if (next == ShooterState.Blinded) StoppedByLight?.Invoke();
         if (stateLabel != null) stateLabel.text = next.ToString();
     }
 

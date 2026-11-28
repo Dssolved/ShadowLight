@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 3464664113956725038}
   - component: {fileID: 719671948774737416}
   - component: {fileID: 4130269742310583202}
+  - component: {fileID: 2026948893993514452}
   m_Layer: 9
   m_Name: Charger
   m_TagString: Untagged
@@ -389,6 +390,21 @@ MonoBehaviour:
   pulseY: -0.07
   pulsesPerSecond: 6
   returnSpeed: 2
+--- !u!114 &2026948893993514452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2022291401799460631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70f585c9954300c4fa0896e705e85e61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLightParticles
+  stopBurst: {fileID: 1707095088225350928, guid: 191c7da9187507248a4d8408d168b9cb, type: 3}
+  burstOffset: {x: 0, y: 0}
+  cooldownSeconds: 1
 --- !u!1 &3981907716957565591
 GameObject:
   m_ObjectHideFlags: 0

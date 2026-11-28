@@ -1916,7 +1916,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4291290866
   m_fontColor: {r: 0.95, g: 0.9, b: 0.78, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1929,7 +1929,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2027,6 +2027,7 @@ GameObject:
   - component: {fileID: 536773383}
   - component: {fileID: 536773385}
   - component: {fileID: 536773384}
+  - component: {fileID: 536773386}
   m_Layer: 8
   m_Name: Hero
   m_TagString: Untagged
@@ -2311,6 +2312,24 @@ MonoBehaviour:
   squashSeconds: 0.18
   squashY: 0.18
   stretchX: 0.12
+--- !u!114 &536773386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 536773371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1b7996b1153b034e8ac59aa9d473967, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroParticles
+  hero: {fileID: 536773372}
+  hitBurst: {fileID: 6598579974408278897, guid: 79da2cdcad80948458d33789e5a8f0d2, type: 3}
+  landBurst: {fileID: 7939122788091037008, guid: 058aa9d8c96a32c4e9e7e63285c263b8, type: 3}
+  respawnBurst: {fileID: 2036343184843597686, guid: 20a223008cff06348aed7b676f61dcd0, type: 3}
+  bodyOffset: {x: 0, y: -0.35}
+  feetOffset: {x: 0, y: -1}
 --- !u!1 &539556059
 GameObject:
   m_ObjectHideFlags: 0

@@ -673,6 +673,7 @@ GameObject:
   - component: {fileID: 2140975885579832178}
   - component: {fileID: 6753350015455816637}
   - component: {fileID: 4915537609242435270}
+  - component: {fileID: 483203796070818199}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -818,6 +819,21 @@ MonoBehaviour:
   loadDelaySeconds: 3
   levelIndex: 0
   lives: {fileID: 0}
+--- !u!114 &483203796070818199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5068240314360043533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bc1d49332f1db4498ff2254c1022a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorParticles
+  door: {fileID: 4915537609242435270}
+  winBurst: {fileID: 2576442769519112839, guid: 50f77c88d9d7b8641a81925727d292dc, type: 3}
+  burstOffset: {x: 0, y: 0}
 --- !u!1 &5285610112311133843
 GameObject:
   m_ObjectHideFlags: 0
@@ -2168,6 +2184,7 @@ GameObject:
   - component: {fileID: 7303736509181951910}
   - component: {fileID: 1551634586043336243}
   - component: {fileID: 7926845222034392405}
+  - component: {fileID: 8766339094502524001}
   m_Layer: 0
   m_Name: CheckpointBrazier
   m_TagString: Untagged
@@ -2272,3 +2289,18 @@ MonoBehaviour:
   litRadius: 4.5
   flickerSpeed: 6
   flickerAmount: 0.2
+--- !u!114 &8766339094502524001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8875922752981029383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db4497b935be4c549b924a0b5cd9d6f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BrazierParticles
+  glow: {fileID: 7926845222034392405}
+  litBurst: {fileID: 5623657346045971468, guid: 7ef17f2b26f722f49856ac3117872caa, type: 3}
+  flameOffset: {x: 0, y: 0.9}

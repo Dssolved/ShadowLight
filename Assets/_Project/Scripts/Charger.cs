@@ -2,11 +2,12 @@ using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(LightSensor), typeof(SpriteRenderer), typeof(LineRenderer))]
-public class Charger : MonoBehaviour, IWindUpSource
+public class Charger : MonoBehaviour, IWindUpSource, ILightReactionSource
 {
     enum ChargerState { Dormant, WindUp, Dash, Stunned, Return }
 
     public bool IsWindingUp => state == ChargerState.WindUp;
+    public event System.Action StoppedByLight;
 
     [SerializeField] ChargerStats stats;
     [SerializeField] Hero hero;
@@ -58,7 +59,11 @@ public class Charger : MonoBehaviour, IWindUpSource
                 break;
 
             case ChargerState.WindUp:
-                if (lightSensor.IsLit()) SetState(ChargerState.Dormant);
+                if (lightSensor.IsLit())
+                {
+                    SetState(ChargerState.Dormant);
+                    StoppedByLight?.Invoke();
+                }
                 else if (stateTimer >= stats.windUpSeconds) SetState(ChargerState.Dash);
                 break;
 

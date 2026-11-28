@@ -10,6 +10,8 @@ public class Door : MonoBehaviour
     [SerializeField] int levelIndex;
     [SerializeField] Lives lives;
 
+    public event System.Action Opened;
+
     bool opened;
     bool hasNextLevel;
 
@@ -31,6 +33,7 @@ public class Door : MonoBehaviour
             SfxPlayer.Instance.PlayJingle(SfxPlayer.Instance.Bank.win);
             SaveSystem.Data.CompleteLevel(levelIndex, Time.timeSinceLevelLoad, lives.Current);
             SaveSystem.Save();
+            Opened?.Invoke();
             StartCoroutine(LoadNextScene());
         }
     }

@@ -10,6 +10,7 @@ public class Hero : MonoBehaviour
     [SerializeField] Lives lives;
 
     public event System.Action Landed;
+    public event System.Action Hit;
     public event System.Action Died;
     public event System.Action Respawned;
 
@@ -84,6 +85,7 @@ public class Hero : MonoBehaviour
         if (!CanDie) return;
 
         SfxPlayer.Instance.Play(SfxPlayer.Instance.Bank.heroHit);
+        Hit?.Invoke();
         Die();
     }
 

@@ -195,6 +195,7 @@ GameObject:
   - component: {fileID: 1395420180871414941}
   - component: {fileID: 3361753713908468031}
   - component: {fileID: 4018174693133805549}
+  - component: {fileID: 5772595051073177009}
   m_Layer: 9
   m_Name: Patroller
   m_TagString: Untagged
@@ -383,6 +384,21 @@ MonoBehaviour:
   pulseY: 0.12
   pulsesPerSecond: 3
   returnSpeed: 2
+--- !u!114 &5772595051073177009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8449798148230771580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70f585c9954300c4fa0896e705e85e61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLightParticles
+  stopBurst: {fileID: 1707095088225350928, guid: 191c7da9187507248a4d8408d168b9cb, type: 3}
+  burstOffset: {x: 0, y: 0}
+  cooldownSeconds: 1
 --- !u!1 &8488663516663068220
 GameObject:
   m_ObjectHideFlags: 0

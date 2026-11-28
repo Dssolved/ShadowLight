@@ -2,11 +2,12 @@ using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(LightSensor), typeof(SpriteRenderer))]
-public class Patroller : MonoBehaviour, IWindUpSource
+public class Patroller : MonoBehaviour, IWindUpSource, ILightReactionSource
 {
     enum PatrollerState { Patrol, Chase, WindUp, Recover, Flee }
 
     public bool IsWindingUp => state == PatrollerState.WindUp;
+    public event System.Action StoppedByLight;
 
     [SerializeField] PatrollerStats stats;
     [SerializeField] Hero hero;
@@ -91,6 +92,7 @@ public class Patroller : MonoBehaviour, IWindUpSource
         spriteRenderer.color = next == PatrollerState.WindUp ? windUpColor : normalColor;
         spriteAnimator.Play((int)next);
         if (next == PatrollerState.WindUp) SfxPlayer.Instance.Play(SfxPlayer.Instance.Bank.patrollerWindUp);
+        if (next == PatrollerState.Flee) StoppedByLight?.Invoke();
         if (stateLabel != null) stateLabel.text = next.ToString();
     }
 

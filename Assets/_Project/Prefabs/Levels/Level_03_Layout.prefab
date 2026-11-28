@@ -821,6 +821,7 @@ GameObject:
   - component: {fileID: 4727632262909049850}
   - component: {fileID: 3255117312105204448}
   - component: {fileID: 7829420861561522127}
+  - component: {fileID: 5781443106022100855}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -966,6 +967,21 @@ MonoBehaviour:
   loadDelaySeconds: 3
   levelIndex: 0
   lives: {fileID: 0}
+--- !u!114 &5781443106022100855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4032429442482423879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bc1d49332f1db4498ff2254c1022a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorParticles
+  door: {fileID: 7829420861561522127}
+  winBurst: {fileID: 2576442769519112839, guid: 50f77c88d9d7b8641a81925727d292dc, type: 3}
+  burstOffset: {x: 0, y: 0}
 --- !u!1 &4305250112267725333
 GameObject:
   m_ObjectHideFlags: 0
@@ -1570,6 +1586,7 @@ GameObject:
   - component: {fileID: 5896144104901443239}
   - component: {fileID: 6687186746268527656}
   - component: {fileID: 6073461102525472396}
+  - component: {fileID: 3362449005627259374}
   m_Layer: 0
   m_Name: CheckpointBrazier
   m_TagString: Untagged
@@ -1674,6 +1691,21 @@ MonoBehaviour:
   litRadius: 4.5
   flickerSpeed: 6
   flickerAmount: 0.2
+--- !u!114 &3362449005627259374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5954167192395893122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db4497b935be4c549b924a0b5cd9d6f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BrazierParticles
+  glow: {fileID: 6073461102525472396}
+  litBurst: {fileID: 5623657346045971468, guid: 7ef17f2b26f722f49856ac3117872caa, type: 3}
+  flameOffset: {x: 0, y: 0.9}
 --- !u!1 &7701876944518698587
 GameObject:
   m_ObjectHideFlags: 0
