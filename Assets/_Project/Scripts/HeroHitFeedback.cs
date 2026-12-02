@@ -4,6 +4,8 @@ public class HeroHitFeedback : MonoBehaviour
 {
     [SerializeField] Hero hero;
     [SerializeField] HitFlash flash;
+    [SerializeField] CameraShake shake;
+    [SerializeField] HitStop stop;
 
     void OnEnable()
     {
@@ -20,5 +22,7 @@ public class HeroHitFeedback : MonoBehaviour
         if (!JuiceSwitch.On) return;
 
         flash.Flash();
+        shake.Shake();
+        stop.Stop();
     }
 }
