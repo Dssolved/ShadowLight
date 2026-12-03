@@ -42,6 +42,11 @@ public class Door : MonoBehaviour
     {
         yield return new WaitForSeconds(loadDelaySeconds);
 
+        Ads.Instance.ShowInterstitialThen(LoadScene);
+    }
+
+    void LoadScene()
+    {
         if (hasNextLevel)
         {
             GameSession.levelIndex = levelIndex + 1;

@@ -10,6 +10,7 @@ public class Lives : MonoBehaviour
 
     public int Current { get; private set; }
     public bool HasLivesLeft => Current > 0;
+    public bool IsFull => Current >= stats.maxLives;
 
     void Awake()
     {
