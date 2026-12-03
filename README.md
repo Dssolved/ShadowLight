@@ -12,6 +12,11 @@ Course project: Game Development Fundamentals, Narxoz University (RK2).
 - Assignment 11: data in ScriptableObjects (stats, levels), three levels built from data, JSON save with safe loading, level select, reset progress.
 - Assignment 12 (sound pass): AudioMixer (Master, Music with a child Tracks, SFX), 11 sound events with random pitch and clip variation, menu and level music with a 1 s crossfade, volume sliders in dB that are saved and applied at launch, the music softens on pause (snapshots Normal and Paused). A spawn door and a short fade-in at the start of a level, new wall variants and props for levels 2 and 3.
 
+- Assignment 13 (juice pass): post-processing, six particle bursts, a hero flash and dissolve Shader Graph, camera shake and hit stop.
+- Assignment 14-15 (release sprint): signed Android build (`com.dissolvedgames.shadowlight`), pooled projectiles, Google AdMob test ads (banner, interstitial, rewarded), English, Russian and Kazakh UI, store page draft.
+
+Third-party: Google Mobile Ads Unity plugin (OpenUPM, Apache License 2.0), used with Google's test ad units only. Cyrillic and Kazakh letters use Liberation Sans (SIL OFL, included with TextMesh Pro) as a fallback font.
+
 ## Requirements
 
 - Unity 6000.3.23f1, Universal 2D template (URP)
