@@ -1,7 +1,7 @@
 # Shadow & Light: project context
 
 Read this at the start of every session, together with `CLAUDE.md` (rules).
-Last updated: 2026-11-24, evening. Assignments 11 and 12 are handed in (12 on 21 Nov). Assignment 13 (Juice Pass, deadline Thu 3 Dec 2026 12:30) is NOT started in code: the plan and the agreed events are in `_notes/HANDOFF.md`. Since 21 Nov the lantern is controlled by a swipe, the main menu has an animated title sign, buttons have pressed and locked looks, levels 2 and 3 have their own ground and doors, the lantern and rail were redrawn, and the Google Play icon and banner exist (see the visual notes below and the README). Section "Sound (Assignment 12)" describes the audio system.
+Last updated: 2026-12-03. Assignments 11, 12 and 13 are handed in (13, Juice Pass, on 2 Dec). **Current: Assignment 14-15 Release Sprint, deadline Thu 10 Dec 2026 12:30**; step plan in `_notes/PLAN_A14.md`, step 1 (package name and Android settings) done on 3 Dec, keystore and first signed build still to do. Since 21 Nov the lantern is controlled by a swipe, the main menu has an animated title sign, buttons have pressed and locked looks, levels 2 and 3 have their own ground and doors, the lantern and rail were redrawn, and the Google Play icon and banner exist (see the visual notes below and the README). Section "Sound (Assignment 12)" describes the audio system.
 
 ## The game
 2D light-and-shadow puzzle for Android, landscape. Unity 6000.3.23f1, Universal 2D (URP), new Input System.
@@ -100,6 +100,8 @@ Slider value s -> lantern x = -6 + 12 * s.
    Punished: leaving bridge 1 late (Charger), standing at bridge 2 inside the shelter range (Shooter).
 Checked 17 Nov with an autopilot in Play mode: the right play reaches the door on all three levels with no deaths (about 12.5-13 s each); every listed mistake costs a life. Not yet played by hand on a phone.
 
+Ideas for levels 4-6 (sloped bridges, two floors), not built and postponed until after Assignment 14-15: `docs/LEVELS_IDEAS.md`.
+
 ## Scenes
 **Game** (`Assets/_Project/Scenes/Game.unity`): only the shared parts live here, the level itself is built by LevelLoader at Start.
 - Main Camera (ortho size 5, CameraFit), Global Light 2D (0.25), BackWall (tiled `WallTile`), RailStart (-6,4), RailEnd (6,4), RailVisual, Lantern (+ LanternLight).
@@ -117,7 +119,7 @@ Level layout prefabs got an extra object `SpawnDoor` (the entrance door sprite `
 Layers: 6 Walls, 7 Shadow, 8 Hero, 9 Enemy.
 
 ## Save file
-- Path: `Application.persistentDataPath/save.json`. Editor: `%USERPROFILE%\AppData\LocalLow\DefaultCompany\ShadowLight\save.json`. On Android: the app's persistent data folder (use `adb` or print the path to show it).
+- Path: `Application.persistentDataPath/save.json`. Editor: `%USERPROFILE%\AppData\LocalLow\Dissolved Games\Shadow & Light\save.json` (since 3 Dec; before that `DefaultCompany\ShadowLight`). On Android: the app's persistent data folder (use `adb` or print the path to show it).
 - Saved: when the hero enters a door, when a settings slider is released, in `OnApplicationPause(true)`, and after Reset (file deleted).
 - Example:
   ```json
@@ -165,7 +167,7 @@ Lessons (also for DECISIONS.md): MusicGen and ffmpeg-synthesized effects were re
 - **Assignment 12 (Sound Pass): handed in on 21 Nov 2026** (mixer, 11 sound events, crossfade, pause snapshots, dB sliders, README sources, video).
 - **Assignment 13 (Juice Pass), Canvas closes Thu 3 Dec 2026 12:30 (OR1-3).** Requirements: particles on 5+ events, ONE Shader Graph used in the game, URP Volume (Bloom, Color Adjustments, Vignette), shake + hit stop (time must return to normal), readability first, 30+ FPS on the phone (on-screen FPS counter screenshot), a Profiler screenshot from the phone, before/after video, DECISIONS.md, APK. Steps 0 (FPS counter, 60 FPS target; he says the phone FPS is good) and 1 (post-processing and the FX switch) done on 28 Nov; step 2 (six particle bursts) done 28 Nov; step 3 (hero flash and dissolve Shader Graph, built by the student) done 2 Dec; step 4 (camera shake and hit stop) done 2 Dec, tested in Play; particle textures (`Sprites/Effects`) are ready. Plan in `_notes/HANDOFF.md`, requirements in `_notes/ASSIGNMENTS.md`.
 - Unity AI credits expired on 24 Nov (everything generated is listed in the README).
-- Build notes: StateLabels `showStateLabels` OFF in builds. Package name is still com.DefaultCompany.urp_2d: change it before the first Google Play upload. The Android icon (adaptive) is set in Player Settings; Play assets are in `Assets/_Project/Store`.
+- Build notes: StateLabels `showStateLabels` OFF in builds. Release settings (3 Dec): company `Dissolved Games`, product `Shadow & Light`, package `com.dissolvedgames.shadowlight` (permanent on Google Play), version 1.0.0, version code 1 (+1 for every upload), min API 25, target API 36, IL2CPP, ARM64. The keystore is outside the repository. The Android icon (adaptive and default) is set in Player Settings; Play assets are in `Assets/_Project/Store`.
 
 ## Working notes for the agent
 - The student commits through GitHub Desktop. Never run git. Work in small steps; after each step give a suggested commit message, a line-by-line explanation, the scene changes and the risks.
