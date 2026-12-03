@@ -22,6 +22,7 @@ public class SaveData
     public float musicVolume = DefaultVolume;
     public float sfxVolume = DefaultVolume;
     public int flames = -1;
+    public GameLanguage language = GameLanguage.English;
 
     public bool IsUnlocked(int levelIndex)
     {
@@ -64,6 +65,7 @@ public class SaveData
         if (!unlockedLevels.Contains(0)) unlockedLevels.Add(0);
 
         if (flames < -1) flames = -1;
+        if (!Enum.IsDefined(typeof(GameLanguage), language)) language = GameLanguage.English;
 
         musicVolume = Math.Clamp(musicVolume, MinVolume, 1f);
         sfxVolume = Math.Clamp(sfxVolume, MinVolume, 1f);

@@ -18,7 +18,9 @@ public class LevelLoader : MonoBehaviour
     {
         int index = Mathf.Clamp(GameSession.levelIndex, 0, levelList.levels.Length - 1);
         CurrentLevel = levelList.levels[index];
-        levelText.text = "LEVEL " + (index + 1) + ": " + CurrentLevel.levelName.ToUpper() + "\n<size=70%>GOAL " + CurrentLevel.parTimeSeconds.ToString("0") + " S</size>";
+        string title = Language.Get("level") + " " + (index + 1) + ": " + Language.Get("level_name_" + index);
+        string goal = Language.Get("goal") + " " + CurrentLevel.parTimeSeconds.ToString("0") + " " + Language.Get("seconds");
+        levelText.text = title + "\n<size=70%>" + goal + "</size>";
 
         hero.transform.position = CurrentLevel.heroStart;
         hero.SetRespawnPoint(CurrentLevel.heroStart);

@@ -5,7 +5,6 @@ using UnityEngine.UI;
 
 public class LevelSelect : MonoBehaviour
 {
-    [SerializeField] LevelList levelList;
     [SerializeField] Button[] levelButtons;
     [SerializeField] TMP_Text[] levelLabels;
     [SerializeField] GameObject[] lockIcons;
@@ -17,17 +16,16 @@ public class LevelSelect : MonoBehaviour
         {
             bool unlocked = SaveSystem.Data.IsUnlocked(i);
             levelButtons[i].interactable = unlocked;
-            levelLabels[i].text = unlocked ? LabelFor(i) : "LOCKED";
+            levelLabels[i].text = unlocked ? LabelFor(i) : Language.Get("locked");
             lockIcons[i].SetActive(!unlocked);
         }
     }
 
     string LabelFor(int index)
     {
-        LevelData level = levelList.levels[index];
         LevelRecord record = SaveSystem.Data.FindRecord(index);
-        string best = record == null ? "-" : record.bestTimeSeconds.ToString("0.0") + " S";
-        return (index + 1) + ". " + level.levelName.ToUpper() + "   BEST " + best;
+        string best = record == null ? "-" : record.bestTimeSeconds.ToString("0.0") + " " + Language.Get("seconds");
+        return (index + 1) + ". " + Language.Get("level_name_" + index) + "   " + Language.Get("best") + " " + best;
     }
 
     public void PlayLevel(int index)

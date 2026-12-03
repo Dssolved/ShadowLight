@@ -64,9 +64,16 @@ public class SettingsPanel : MonoBehaviour
 
     public void ConfirmReset()
     {
+        GameLanguage keptLanguage = Language.Current;
         SaveSystem.Reset();
+        Language.Set(keptLanguage);
         ShowSavedValues();
         ApplyVolumes();
         confirmPanel.SetActive(false);
+    }
+
+    public void NextLanguage()
+    {
+        Language.Next();
     }
 }
