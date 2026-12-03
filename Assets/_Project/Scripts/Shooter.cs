@@ -10,7 +10,7 @@ public class Shooter : MonoBehaviour, ILightReactionSource
 
     [SerializeField] ShooterStats stats;
     [SerializeField] Hero hero;
-    [SerializeField] Projectile projectilePrefab;
+    [SerializeField] ProjectilePool projectilePool;
     [SerializeField] Vector2 lookDirection = Vector2.left;
     [SerializeField] LayerMask wallMask;
     [SerializeField] Color normalColor = new Color(0.878f, 0.353f, 0.278f);
@@ -93,7 +93,7 @@ public class Shooter : MonoBehaviour, ILightReactionSource
     void Fire()
     {
         Vector2 direction = hero.transform.position - transform.position;
-        Projectile projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+        Projectile projectile = projectilePool.Spawn(transform.position);
         projectile.Launch(direction, stats.projectileSpeed, stats.projectileLifetimeSeconds);
         SfxPlayer.Instance.Play(SfxPlayer.Instance.Bank.shooterShot);
     }
